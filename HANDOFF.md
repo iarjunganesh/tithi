@@ -22,7 +22,7 @@ Read AGENTS.md and HANDOFF.md. Run the start-of-session check, report and fix an
 - **Toolchain:** pnpm 12.26.0 (user install). The project pins Node 26.14.0 LTS through pnpm `devEngines`; the system Node is still v27 alpha (O-08).
 - **Paksha list (private):** done for v1. The owner's 189 lines (`.local/manually-written-tithis.txt`, the master) are synced to `.local/pakshas/pakshas.csv`; 93 AI table entries are parked (`parked.md`).
 - **Tithi rows (private):** 385 rows, two passes, in `.local/tithis/`. Rules R-01…R-07 approved. Checker clean (`rows=385 flags=0 resolved=8`); 70 pass differences open (O-14).
-- **Repository:** public `iarjunganesh/tithi` (MIT), restarted on 9 Dec as one commit under the owner's GitHub noreply email. The earlier history, PRs #1–#6 and their reviews were deleted with the private archive repo (owner, 9 Dec). GitHub allows only squash and rebase merges; branches auto-delete on merge. Phase 3 work is on branch `phase3-data-core` (PR open).
+- **Repository:** public `iarjunganesh/tithi` (MIT), restarted on 9 Dec as one commit under the owner's GitHub noreply email. The earlier history, PRs #1–#6 and their reviews were deleted with the private archive repo (owner, 9 Dec). GitHub allows only squash and rebase merges; branches auto-delete on merge. PR #1 (Phase 3 data core) squash-merged on 9 Dec as `05e3d8b`. Branch `squash-merge-cleanup` (PR open): the squash-merge cleanup rule.
 
 ## Next step
 
@@ -75,6 +75,7 @@ Renumbered on 8 Dec (were ADR-016, -017, -009, -010). The earlier ADRs became AG
 
 - Phase 3 started on the owner's go. pnpm 12.26.0 installed; Node 26.14.0 LTS pinned for `web/` (system swap blocked, O-08). Release schemas draft 0.1 and a synthetic fixture (Python `check_docs` validates it too); TypeScript loader, lookups and reader clock written test-first (each test watched failing; mutations of the gap, overlap, approval, ambiguity and offset checks each caught).
 - Codex review on PR #1, all valid and fixed test-first (each new test seen failing; mutations caught): upcoming items skipped declared paksha gaps silently (P1, raised twice), now `unknownSpans` (before coverage, or each gap up to the last item returned or coverage end), and a limit below 1 is refused; paksha sequence numbers must follow date order; the approval date is checked as a calendar date; fixed-offset zones (`+04:00`) are refused. The PR is kept as one commit (owner).
+- PR #1 merged (squash, `05e3d8b`); all five review threads answered with the fixing lines and resolved. The local branch matched the merge commit exactly and was deleted with `-D` on the owner's approval; AGENTS now allows that after a squash or rebase merge, only when `git diff --quiet <branch> <merge commit>` passes.
 - Checks: `pnpm -C web test` 66 passed; `pnpm -C web typecheck` exit 0; pytest 70 passed; `check_docs.py` exit 0.
 
 - Codex review on PR #5 (P1, valid): the compression had marked the SOURCE B.1 weekday row `confirmed`; the abbreviations were only `seen`. Restored `confirmed (meaning), seen (abbreviations)`; no other B.1 or B.3 status had changed. Merged as PR #6.
