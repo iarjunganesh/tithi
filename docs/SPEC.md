@@ -1,6 +1,6 @@
 # Tithi — specification
 
-Source: Ontikoppal Mysore Panchanga (ಒಂಟಿಕೊಪ್ಪಲ್ ಮೈಸೂರು ಪಂಚಾಂಗ), traditional Chaitradi section; first edition Parabhava 2026–27 ([SOURCE](SOURCE.md)). For the owner and invited family in Mysuru, Dubai, Stockholm and elsewhere, in Kannada and English, at `tithi.arjunganesh.dev`. Phase 0; no app yet.
+Source: Ontikoppal Mysore Panchanga (ಒಂಟಿಕೊಪ್ಪಲ್ ಮೈಸೂರು ಪಂಚಾಂಗ), traditional Chaitradi section; first edition Parabhava 2026–27 ([SOURCE](SOURCE.md)). For the owner and invited family in Mysuru, Dubai, Stockholm and elsewhere, in Kannada and English, at `tithi.arjunganesh.dev`. Phase 0 gate pending; Phase 3 data core in progress on synthetic data.
 
 **Principle: preserve the tradition, modernise the delivery.** Show what the almanac prints, labelled with its source date; never substitute another calendar or a recalculated value.
 
@@ -54,7 +54,7 @@ Published value, normalised UTC instant (by an approved rule, v2) and local obse
 
 - **Ingestion** (owner, once a year): Python, Pydantic, uv. Crop, read twice independently, reconcile, owner-review every released value, write an immutable versioned JSON release with a manifest. Processing path: ADR-003 (open).
 - **Runtime:** private Next.js app (TypeScript, pnpm) on Vercel Hobby (ADR-004, proposed), reading the release server-side. Deterministic, no database, no AI.
-- **Release (proposed):** `<edition>/<revision>/` with `manifest.json`, `tithis.json`, `pakshas.json`, `lexicon.json`, and `transitions.json` from v2. The manifest records coverage, gaps, hashes, rule versions and approval.
+- **Release (proposed, ADR-005):** `<edition>/<revision>/` with `manifest.json`, `tithis.json`, `pakshas.json` (schemas `schemas/release_*.schema.json`, draft 0.1), later `lexicon.json`, and `transitions.json` from v2. The manifest records coverage, gaps, hashes, rule versions and approval.
 - **Records:** stable IDs (`TITHI:SHUKLA:11`) with raw printed text, PDF and printed page, source date, rule IDs and review status. Only owner-reviewed records are released; corrections keep the ID and bump the revision.
 - JSON Schemas and synthetic fixtures (`schemas/`, `data/fixtures/`) are validated in Python and TypeScript.
 

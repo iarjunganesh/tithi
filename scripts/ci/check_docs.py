@@ -3,7 +3,8 @@
 
 Checks:
 - required files exist and key docs are non-empty UTF-8;
-- schemas and synthetic fixtures are valid JSON (and validate when ``jsonschema`` is installed);
+- schemas and synthetic fixtures (including the v1 release fixture) are valid JSON, marked synthetic,
+  and validate when ``jsonschema`` is installed;
 - the "Repository map" table in AGENTS.md matches the top-level directories (dot-folders and
   folders ignored in .gitignore are excluded);
 - nothing under ``.local/``, ``.tmp/`` or legacy ``private/`` is tracked (NOT_RUN without Git).
@@ -108,8 +109,37 @@ def check_files_and_json(root: Path) -> tuple[list[str], str]:
     return errors, "PASS" if Draft202012Validator is not None else "NOT_RUN (jsonschema not installed)"
 
 
+RELEASE_FILES = ("manifest", "pakshas", "tithis")
+
+
+def check_release_fixture(root: Path) -> list[str]:
+    """The synthetic v1 release fixture is marked synthetic and, when jsonschema is installed, valid."""
+    errors: list[str] = []
+    folder = root / "data" / "fixtures" / "synthetic_release"
+    try:
+        from jsonschema import Draft202012Validator  # optional
+    except ImportError:
+        Draft202012Validator = None  # type: ignore[assignment,misc]
+    for name in RELEASE_FILES:
+        try:
+            doc = json.loads((folder / f"{name}.json").read_text(encoding="utf-8"))
+            schema = json.loads((root / f"schemas/release_{name}.schema.json").read_text(encoding="utf-8"))
+        except (ValueError, OSError) as exc:
+            errors.append(f"{name}: could not load fixture or schema: {exc}")
+            continue
+        if doc.get("edition_id") != "synthetic-test-only":
+            errors.append(f"{name}: fixture edition is not synthetic-test-only")
+        if name == "manifest" and doc.get("status") != "synthetic":
+            errors.append("manifest: fixture status is not synthetic")
+        if Draft202012Validator is not None:
+            Draft202012Validator.check_schema(schema)
+            errors.extend(f"{name}: {e.message}" for e in Draft202012Validator(schema).iter_errors(doc))
+    return errors
+
+
 def main() -> int:
     errors, schema_status = check_files_and_json(ROOT)
+    errors += check_release_fixture(ROOT)
     errors += check_repo_map(ROOT)
     tracked = tracked_private_files(ROOT)
     if tracked:

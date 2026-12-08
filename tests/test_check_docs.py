@@ -51,3 +51,38 @@ def test_repo_map_passes_when_in_sync(tmp_path):
 
 def test_tracked_private_is_not_run_without_git(tmp_path):
     assert check_docs.tracked_private_files(tmp_path) is None
+
+
+def _release_copy(tmp_path: Path) -> Path:
+    """Copy the repository's schemas and synthetic release fixture into a scratch tree."""
+    import shutil
+
+    shutil.copytree(ROOT / "schemas", tmp_path / "schemas")
+    shutil.copytree(ROOT / "data" / "fixtures" / "synthetic_release", tmp_path / "data" / "fixtures" / "synthetic_release")
+    return tmp_path
+
+
+def _edit(path: Path, change) -> None:
+    import json
+
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    change(doc)
+    path.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+
+
+def test_release_fixture_in_repo_passes():
+    assert check_docs.check_release_fixture(ROOT) == []
+
+
+def test_release_fixture_must_be_marked_synthetic(tmp_path):
+    root = _release_copy(tmp_path)
+    _edit(root / "data/fixtures/synthetic_release/manifest.json", lambda d: d.update(status="released"))
+    errors = check_docs.check_release_fixture(root)
+    assert any("manifest" in e and "synthetic" in e for e in errors)
+
+
+def test_release_fixture_rejects_a_mixed_stream(tmp_path):
+    root = _release_copy(tmp_path)
+    _edit(root / "data/fixtures/synthetic_release/tithis.json", lambda d: d.update(stream="ONTIKOPPAL_DRIGGANITA"))
+    errors = check_docs.check_release_fixture(root)
+    assert any(e.startswith("tithis:") for e in errors)

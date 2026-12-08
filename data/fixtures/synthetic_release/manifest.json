@@ -1,0 +1,17 @@
+{
+  "schema_version": "0.1",
+  "release_id": "synthetic-test-only/r1",
+  "edition_id": "synthetic-test-only",
+  "status": "synthetic",
+  "source_timezone": "Asia/Kolkata",
+  "coverage": {
+    "tithis": {
+      "first": "2099-03-01",
+      "last": "2099-03-10",
+      "gaps": [{ "first": "2099-03-08", "last": "2099-03-08", "reason": "SYNTHETIC GAP" }]
+    },
+    "pakshas": { "first": "2099-03-01", "last": "2099-03-10", "gaps": [] }
+  },
+  "rule_versions": { "tithi_time": "synthetic" },
+  "approved_on": null
+}

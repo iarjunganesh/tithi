@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "release_tithis.schema.json",
+  "title": "v1 release printed Tithi per source date — draft 0.1 (ADR-005, proposed)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "edition_id", "stream", "days"],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "edition_id": { "type": "string", "minLength": 1 },
+    "stream": { "const": "ONTIKOPPAL_TRADITIONAL" },
+    "days": { "type": "array", "items": { "$ref": "#/$defs/day" } }
+  },
+  "$defs": {
+    "day": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_date", "weekday_raw", "paksha_id", "tithis", "pages"],
+      "properties": {
+        "source_date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "weekday_raw": { "type": "string", "minLength": 1 },
+        "paksha_id": { "type": "string", "pattern": "^P[0-9]{2}$" },
+        "tithis": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["tithi_id", "raw"],
+            "properties": {
+              "tithi_id": { "type": "string", "pattern": "^TITHI:(SHUKLA|KRISHNA):([1-9]|1[0-5])$" },
+              "raw": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "pages": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["pdf", "printed"],
+          "properties": {
+            "pdf": { "type": "integer", "minimum": 1 },
+            "printed": { "type": ["integer", "null"], "minimum": 1 }
+          }
+        }
+      }
+    }
+  }
+}

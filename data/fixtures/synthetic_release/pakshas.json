@@ -1,0 +1,51 @@
+{
+  "schema_version": "0.1",
+  "edition_id": "synthetic-test-only",
+  "pakshas": [
+    {
+      "id": "P01",
+      "sequence": 1,
+      "header": {
+        "samvatsara": "SYNTHETIC",
+        "ayana": "SYNTHETIC",
+        "rtu": "SYNTHETIC",
+        "month": "SYNTHETIC MONTH ONE",
+        "month_label": null,
+        "paksha": "SHUKLA",
+        "raw": "SYNTHETIC HEADER ONE"
+      },
+      "first_source_date": "2099-03-01",
+      "last_source_date": "2099-03-05",
+      "items": [
+        { "id": "P01-I01", "source_date": "2099-03-03", "where": "table", "text_kn": "SYNTHETIC ITEM ONE", "text_en": null, "printed_time": null },
+        {
+          "id": "P01-I02",
+          "source_date": "2099-03-05",
+          "where": "both",
+          "text_kn": "SYNTHETIC ITEM TWO",
+          "text_en": "Synthetic item two",
+          "printed_time": { "raw": "SYNTHETIC 8-13 PM", "ist": { "date": "2099-03-05", "time": "20:13" } }
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "sequence": 2,
+      "header": {
+        "samvatsara": "SYNTHETIC",
+        "ayana": "SYNTHETIC",
+        "rtu": "SYNTHETIC",
+        "month": "SYNTHETIC MONTH ONE",
+        "month_label": null,
+        "paksha": "KRISHNA",
+        "raw": "SYNTHETIC HEADER TWO"
+      },
+      "first_source_date": "2099-03-06",
+      "last_source_date": "2099-03-10",
+      "items": [
+        { "id": "P02-I01", "source_date": "2099-03-07", "where": "table", "text_kn": "SYNTHETIC ITEM THREE", "text_en": null, "printed_time": { "raw": "SYNTHETIC UNREAD TIME", "ist": null } },
+        { "id": "P02-I02", "source_date": "2099-03-10", "where": "row", "text_kn": "SYNTHETIC ITEM FOUR", "text_en": null, "printed_time": null }
+      ]
+    }
+  ]
+}

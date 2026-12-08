@@ -1,6 +1,6 @@
 # Data contract (v0.1 draft)
 
-`observation.schema.json` and `transition.schema.json` are Draft 2020-12 starter schemas, not production interfaces. Schema validity never proves source correctness. Any schema change needs a decision in `HANDOFF.md`, a version bump and fixtures in both Python and TypeScript. The edition, paksha, interval and manifest schemas wait for Phase 0; the starter observation schema still names the paksha items `OBSERVANCE` until then.
+`observation.schema.json` and `transition.schema.json` are Draft 2020-12 starter schemas, not production interfaces. Schema validity never proves source correctness. Any schema change needs a decision in `HANDOFF.md`, a version bump and fixtures in both Python and TypeScript. The v1 release schemas (`release_manifest`, `release_pakshas`, `release_tithis`, draft 0.1, ADR-005 proposed) hold the manifest, the pakshas with their items, and the printed Tithi per source date. The edition and interval schemas wait; the starter observation schema still names the paksha items `OBSERVANCE`.
 
 ## Entities
 
@@ -19,4 +19,5 @@
 - A released record needs approved rules, review proof, a resolved source date and timezone, correct precision and declared coverage. Unresolved candidates stay in review data.
 - A Tithi's end is its successor's start, at the same instant. A local-day query converts both local midnights to UTC separately and filters `start <= instant < end`.
 - Calendar UIDs are stable per logical event, never per timestamp; corrections bump `SEQUENCE`.
+- The runtime refuses a v1 release unless every covered date has exactly one Tithi record and one paksha, nothing sits in a declared gap or outside coverage, items lie inside their paksha, and the status isn't `synthetic` (tests may allow it). A printed time reaches the reader's clock only through its approved `ist` reading.
 - The API returns only approved fields, with coverage and warnings, and "unavailable" for unknown state. Never raw images, extraction responses or reviewer identities.
