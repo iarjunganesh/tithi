@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400"
+     role="img" aria-labelledby="title description">
+  <title id="title">Tithi · ತಿಥಿ</title>
+  <desc id="description">Our family's Chaitradi Panchanga. A wheel of the thirty lunar phases, with each Tithi's name in Kannada, circles a black-and-white moon that steps through the phases (half new, half full when still) beside the English and Kannada wordmarks.</desc>
+  <!-- One file: follows the viewer's light or dark mode; set data-theme on the root to force one. -->
+  <style>
+    :root {
+      --paper: #fcf6eb;
+      --wash: #f0dfc8;
+      --ink: #271a24;
+      --wine: #883b4f;
+      --moon: #eab882;
+      --moon-shadow: #6d2e42;
+      --rule: #a26d61;
+    }
+    :root[data-theme="dark"] {
+      --paper: #281c29;
+      --wash: #382432;
+      --ink: #fff0de;
+      --wine: #f2b5a2;
+      --moon: #f4cb99;
+      --moon-shadow: #6f394c;
+      --rule: #bb8b87;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        --paper: #281c29;
+        --wash: #382432;
+        --ink: #fff0de;
+        --wine: #f2b5a2;
+        --moon: #f4cb99;
+        --moon-shadow: #6f394c;
+        --rule: #bb8b87;
+      }
+    }
+    .tithi-static { display: none; }
+    .tithi-phase { opacity: 0; animation: tithi-phase 45s infinite; }
+    @keyframes tithi-phase { 0%, 3.33% { opacity: 1; } 3.34%, 100% { opacity: 0; } }
+    .tithi-orbit { transform-box: view-box; transform-origin: 260px 200px; animation: tithi-orbit 45s steps(30) infinite; }
+    @keyframes tithi-orbit { to { transform: rotate(-360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .tithi-orbit, .tithi-phase { animation: none; }
+      .tithi-phase { display: none; }
+      .tithi-static { display: inline; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1">
+      <stop stop-color="var(--paper)"/>
+      <stop offset="1" stop-color="var(--wash)"/>
+    </linearGradient>
+    <linearGradient id="moonlight" x2=".95" y2=".65">
+      <stop stop-color="var(--paper)"/>
+      <stop offset="1" stop-color="var(--moon)"/>
+    </linearGradient>
+    <linearGradient id="moonwhite" x2=".9" y2=".7">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d9d4cc"/>
+    </linearGradient>
+    <clipPath id="frame">
+      <rect x="1" y="1" width="1198" height="398" rx="20"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="400" fill="url(#paper)"/>
+    <g fill="none" stroke="var(--rule)" opacity=".15">
+      <circle cx="1234" cy="442" r="217"/>
+      <circle cx="1234" cy="442" r="252"/>
+      <circle cx="1234" cy="442" r="287"/>
+    </g>
+    <rect x="19" y="19" width="1162" height="362" rx="11"
+          fill="none" stroke="var(--rule)" opacity=".5"/>
+
+    <g aria-hidden="true">
+      <circle cx="260" cy="200" r="104" fill="none" stroke="var(--rule)" opacity=".4"/>
+      <circle cx="260" cy="200" r="116" fill="none" stroke="var(--rule)" opacity=".22"/>
+      <circle cx="260" cy="200" r="56" fill="#1b1720"/>
+      <path class="tithi-static" d="M260 144A56 56 0 0 1 260 256Z" fill="url(#moonwhite)"/>
+      <path class="tithi-phase" style="animation-delay:-43.5s" d="M260 144A56 56 0 0 1 260 256A54.78 56 0 0 0 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-42s" d="M260 144A56 56 0 0 1 260 256A51.16 56 0 0 0 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-40.5s" d="M260 144A56 56 0 0 1 260 256A45.3 56 0 0 0 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-39s" d="M260 144A56 56 0 0 1 260 256A37.47 56 0 0 0 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-37.5s" d="M260 144A56 56 0 0 1 260 256A28 56 0 0 0 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-36s" d="M260 144A56 56 0 0 1 260 256A17.3 56 0 0 0 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-34.5s" d="M260 144A56 56 0 0 1 260 256A5.85 56 0 0 0 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-33s" d="M260 144A56 56 0 0 1 260 256A5.85 56 0 0 1 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-31.5s" d="M260 144A56 56 0 0 1 260 256A17.3 56 0 0 1 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-30s" d="M260 144A56 56 0 0 1 260 256A28 56 0 0 1 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-28.5s" d="M260 144A56 56 0 0 1 260 256A37.47 56 0 0 1 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-27s" d="M260 144A56 56 0 0 1 260 256A45.3 56 0 0 1 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-25.5s" d="M260 144A56 56 0 0 1 260 256A51.16 56 0 0 1 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-24s" d="M260 144A56 56 0 0 1 260 256A54.78 56 0 0 1 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-22.5s" d="M260 144A56 56 0 1 1 260 256A56 56 0 1 1 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-21s" d="M260 144A56 56 0 0 0 260 256A54.78 56 0 0 0 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-19.5s" d="M260 144A56 56 0 0 0 260 256A51.16 56 0 0 0 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-18s" d="M260 144A56 56 0 0 0 260 256A45.3 56 0 0 0 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-16.5s" d="M260 144A56 56 0 0 0 260 256A37.47 56 0 0 0 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-15s" d="M260 144A56 56 0 0 0 260 256A28 56 0 0 0 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-13.5s" d="M260 144A56 56 0 0 0 260 256A17.3 56 0 0 0 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-12s" d="M260 144A56 56 0 0 0 260 256A5.85 56 0 0 0 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-10.5s" d="M260 144A56 56 0 0 0 260 256A5.85 56 0 0 1 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-9s" d="M260 144A56 56 0 0 0 260 256A17.3 56 0 0 1 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-7.5s" d="M260 144A56 56 0 0 0 260 256A28 56 0 0 1 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-6s" d="M260 144A56 56 0 0 0 260 256A37.47 56 0 0 1 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-4.5s" d="M260 144A56 56 0 0 0 260 256A45.3 56 0 0 1 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-3s" d="M260 144A56 56 0 0 0 260 256A51.16 56 0 0 1 260 144Z" fill="url(#moonwhite)"/><path class="tithi-phase" style="animation-delay:-1.5s" d="M260 144A56 56 0 0 0 260 256A54.78 56 0 0 1 260 144Z" fill="url(#moonwhite)"/>
+      <circle cx="260" cy="200" r="56" fill="none" stroke="var(--wine)" opacity=".68"/>
+      <g font-family="'Noto Sans Kannada', Tunga, 'Nirmala UI', 'Kannada Sangam MN', sans-serif" font-size="11" fill="var(--rule)" text-anchor="middle">
+        <text x="337" y="200" dy=".35em">ಶುಕ್ಲ</text>
+        <text x="183" y="200" dy=".35em">ಕೃಷ್ಣ</text>
+        <text x="260" y="123" dy=".35em" font-size="12.5" font-weight="600" fill="var(--ink)">ಪೂರ್ಣಿಮಾ</text>
+        <text x="260" y="277" dy=".35em" font-size="12.5" font-weight="600" fill="var(--ink)">ಅಮಾವಾಸ್ಯಾ</text>
+      </g>
+      <circle cx="281.62" cy="301.73" r="8" fill="#1b1720"/><path d="M281.62 293.73A8 8 0 0 1 281.62 309.73A7.83 8 0 0 0 281.62 293.73Z" fill="url(#moonwhite)"/><circle cx="281.62" cy="301.73" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="302.3" cy="295.01" r="8" fill="#1b1720"/><path d="M302.3 287.01A8 8 0 0 1 302.3 303.01A7.31 8 0 0 0 302.3 287.01Z" fill="url(#moonwhite)"/><circle cx="302.3" cy="295.01" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="321.13" cy="284.14" r="8" fill="#1b1720"/><path d="M321.13 276.14A8 8 0 0 1 321.13 292.14A6.47 8 0 0 0 321.13 276.14Z" fill="url(#moonwhite)"/><circle cx="321.13" cy="284.14" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="337.29" cy="269.59" r="8" fill="#1b1720"/><path d="M337.29 261.59A8 8 0 0 1 337.29 277.59A5.35 8 0 0 0 337.29 261.59Z" fill="url(#moonwhite)"/><circle cx="337.29" cy="269.59" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="350.07" cy="252" r="8" fill="#1b1720"/><path d="M350.07 244A8 8 0 0 1 350.07 260A4 8 0 0 0 350.07 244Z" fill="url(#moonwhite)"/><circle cx="350.07" cy="252" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="358.91" cy="232.14" r="8" fill="#1b1720"/><path d="M358.91 224.14A8 8 0 0 1 358.91 240.14A2.47 8 0 0 0 358.91 224.14Z" fill="url(#moonwhite)"/><circle cx="358.91" cy="232.14" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="363.43" cy="210.87" r="8" fill="#1b1720"/><path d="M363.43 202.87A8 8 0 0 1 363.43 218.87A0.84 8 0 0 0 363.43 202.87Z" fill="url(#moonwhite)"/><circle cx="363.43" cy="210.87" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="363.43" cy="189.13" r="8" fill="#1b1720"/><path d="M363.43 181.13A8 8 0 0 1 363.43 197.13A0.84 8 0 0 1 363.43 181.13Z" fill="url(#moonwhite)"/><circle cx="363.43" cy="189.13" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="358.91" cy="167.86" r="8" fill="#1b1720"/><path d="M358.91 159.86A8 8 0 0 1 358.91 175.86A2.47 8 0 0 1 358.91 159.86Z" fill="url(#moonwhite)"/><circle cx="358.91" cy="167.86" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="350.07" cy="148" r="8" fill="#1b1720"/><path d="M350.07 140A8 8 0 0 1 350.07 156A4 8 0 0 1 350.07 140Z" fill="url(#moonwhite)"/><circle cx="350.07" cy="148" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="337.29" cy="130.41" r="8" fill="#1b1720"/><path d="M337.29 122.41A8 8 0 0 1 337.29 138.41A5.35 8 0 0 1 337.29 122.41Z" fill="url(#moonwhite)"/><circle cx="337.29" cy="130.41" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="321.13" cy="115.86" r="8" fill="#1b1720"/><path d="M321.13 107.86A8 8 0 0 1 321.13 123.86A6.47 8 0 0 1 321.13 107.86Z" fill="url(#moonwhite)"/><circle cx="321.13" cy="115.86" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="302.3" cy="104.99" r="8" fill="#1b1720"/><path d="M302.3 96.99A8 8 0 0 1 302.3 112.99A7.31 8 0 0 1 302.3 96.99Z" fill="url(#moonwhite)"/><circle cx="302.3" cy="104.99" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="281.62" cy="98.27" r="8" fill="#1b1720"/><path d="M281.62 90.27A8 8 0 0 1 281.62 106.27A7.83 8 0 0 1 281.62 90.27Z" fill="url(#moonwhite)"/><circle cx="281.62" cy="98.27" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="238.38" cy="98.27" r="8" fill="#1b1720"/><path d="M238.38 90.27A8 8 0 0 0 238.38 106.27A7.83 8 0 0 0 238.38 90.27Z" fill="url(#moonwhite)"/><circle cx="238.38" cy="98.27" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="217.7" cy="104.99" r="8" fill="#1b1720"/><path d="M217.7 96.99A8 8 0 0 0 217.7 112.99A7.31 8 0 0 0 217.7 96.99Z" fill="url(#moonwhite)"/><circle cx="217.7" cy="104.99" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="198.87" cy="115.86" r="8" fill="#1b1720"/><path d="M198.87 107.86A8 8 0 0 0 198.87 123.86A6.47 8 0 0 0 198.87 107.86Z" fill="url(#moonwhite)"/><circle cx="198.87" cy="115.86" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="182.71" cy="130.41" r="8" fill="#1b1720"/><path d="M182.71 122.41A8 8 0 0 0 182.71 138.41A5.35 8 0 0 0 182.71 122.41Z" fill="url(#moonwhite)"/><circle cx="182.71" cy="130.41" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="169.93" cy="148" r="8" fill="#1b1720"/><path d="M169.93 140A8 8 0 0 0 169.93 156A4 8 0 0 0 169.93 140Z" fill="url(#moonwhite)"/><circle cx="169.93" cy="148" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="161.09" cy="167.86" r="8" fill="#1b1720"/><path d="M161.09 159.86A8 8 0 0 0 161.09 175.86A2.47 8 0 0 0 161.09 159.86Z" fill="url(#moonwhite)"/><circle cx="161.09" cy="167.86" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="156.57" cy="189.13" r="8" fill="#1b1720"/><path d="M156.57 181.13A8 8 0 0 0 156.57 197.13A0.84 8 0 0 0 156.57 181.13Z" fill="url(#moonwhite)"/><circle cx="156.57" cy="189.13" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="156.57" cy="210.87" r="8" fill="#1b1720"/><path d="M156.57 202.87A8 8 0 0 0 156.57 218.87A0.84 8 0 0 1 156.57 202.87Z" fill="url(#moonwhite)"/><circle cx="156.57" cy="210.87" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="161.09" cy="232.14" r="8" fill="#1b1720"/><path d="M161.09 224.14A8 8 0 0 0 161.09 240.14A2.47 8 0 0 1 161.09 224.14Z" fill="url(#moonwhite)"/><circle cx="161.09" cy="232.14" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="169.93" cy="252" r="8" fill="#1b1720"/><path d="M169.93 244A8 8 0 0 0 169.93 260A4 8 0 0 1 169.93 244Z" fill="url(#moonwhite)"/><circle cx="169.93" cy="252" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="182.71" cy="269.59" r="8" fill="#1b1720"/><path d="M182.71 261.59A8 8 0 0 0 182.71 277.59A5.35 8 0 0 1 182.71 261.59Z" fill="url(#moonwhite)"/><circle cx="182.71" cy="269.59" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="198.87" cy="284.14" r="8" fill="#1b1720"/><path d="M198.87 276.14A8 8 0 0 0 198.87 292.14A6.47 8 0 0 1 198.87 276.14Z" fill="url(#moonwhite)"/><circle cx="198.87" cy="284.14" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="217.7" cy="295.01" r="8" fill="#1b1720"/><path d="M217.7 287.01A8 8 0 0 0 217.7 303.01A7.31 8 0 0 1 217.7 287.01Z" fill="url(#moonwhite)"/><circle cx="217.7" cy="295.01" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="238.38" cy="301.73" r="8" fill="#1b1720"/><path d="M238.38 293.73A8 8 0 0 0 238.38 309.73A7.83 8 0 0 1 238.38 293.73Z" fill="url(#moonwhite)"/><circle cx="238.38" cy="301.73" r="8" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="260" cy="96" r="10" fill="#1b1720"/><circle cx="260" cy="96" r="10" fill="url(#moonwhite)"/><circle cx="260" cy="96" r="10" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/><circle cx="260" cy="304" r="10" fill="#1b1720"/><circle cx="260" cy="304" r="10" fill="none" stroke="var(--rule)" stroke-width=".8" opacity=".8"/>
+      <g class="tithi-orbit"><circle cx="260" cy="304" r="14" fill="var(--moon)" opacity=".28"/><circle cx="260" cy="304" r="14" fill="none" stroke="var(--wine)" stroke-width="1.6"/></g>
+      <g font-family="'Noto Sans Kannada', Tunga, 'Nirmala UI', 'Kannada Sangam MN', sans-serif" font-size="12.5" fill="var(--wine)">
+        <text x="285.37" y="319.33" dy=".35em" text-anchor="start" transform="rotate(78 285.37 319.33)">ಪ್ರತಿಪತ್</text><text x="309.62" y="311.45" dy=".35em" text-anchor="start" transform="rotate(66 309.62 311.45)">ದ್ವಿತೀಯಾ</text><text x="331.71" y="298.7" dy=".35em" text-anchor="start" transform="rotate(54 331.71 298.7)">ತೃತೀಯಾ</text><text x="350.66" y="281.63" dy=".35em" text-anchor="start" transform="rotate(42 350.66 281.63)">ಚತುರ್ಥೀ</text><text x="365.66" y="261" dy=".35em" text-anchor="start" transform="rotate(30 365.66 261)">ಪಂಚಮೀ</text><text x="376.03" y="237.7" dy=".35em" text-anchor="start" transform="rotate(18 376.03 237.7)">ಷಷ್ಠೀ</text><text x="381.33" y="212.75" dy=".35em" text-anchor="start" transform="rotate(6 381.33 212.75)">ಸಪ್ತಮೀ</text><text x="381.33" y="187.25" dy=".35em" text-anchor="start" transform="rotate(-6 381.33 187.25)">ಅಷ್ಟಮೀ</text><text x="376.03" y="162.3" dy=".35em" text-anchor="start" transform="rotate(-18 376.03 162.3)">ನವಮೀ</text><text x="365.66" y="139" dy=".35em" text-anchor="start" transform="rotate(-30 365.66 139)">ದಶಮೀ</text><text x="350.66" y="118.37" dy=".35em" text-anchor="start" transform="rotate(-42 350.66 118.37)">ಏಕಾದಶೀ</text><text x="331.71" y="101.3" dy=".35em" text-anchor="start" transform="rotate(-54 331.71 101.3)">ದ್ವಾದಶೀ</text><text x="309.62" y="88.55" dy=".35em" text-anchor="start" transform="rotate(-66 309.62 88.55)">ತ್ರಯೋದಶೀ</text><text x="285.37" y="80.67" dy=".35em" text-anchor="start" transform="rotate(-78 285.37 80.67)">ಚತುರ್ದಶೀ</text><text x="234.63" y="80.67" dy=".35em" text-anchor="end" transform="rotate(78 234.63 80.67)">ಪ್ರತಿಪತ್</text><text x="210.38" y="88.55" dy=".35em" text-anchor="end" transform="rotate(66 210.38 88.55)">ದ್ವಿತೀಯಾ</text><text x="188.29" y="101.3" dy=".35em" text-anchor="end" transform="rotate(54 188.29 101.3)">ತೃತೀಯಾ</text><text x="169.34" y="118.37" dy=".35em" text-anchor="end" transform="rotate(42 169.34 118.37)">ಚತುರ್ಥೀ</text><text x="154.34" y="139" dy=".35em" text-anchor="end" transform="rotate(30 154.34 139)">ಪಂಚಮೀ</text><text x="143.97" y="162.3" dy=".35em" text-anchor="end" transform="rotate(18 143.97 162.3)">ಷಷ್ಠೀ</text><text x="138.67" y="187.25" dy=".35em" text-anchor="end" transform="rotate(6 138.67 187.25)">ಸಪ್ತಮೀ</text><text x="138.67" y="212.75" dy=".35em" text-anchor="end" transform="rotate(-6 138.67 212.75)">ಅಷ್ಟಮೀ</text><text x="143.97" y="237.7" dy=".35em" text-anchor="end" transform="rotate(-18 143.97 237.7)">ನವಮೀ</text><text x="154.34" y="261" dy=".35em" text-anchor="end" transform="rotate(-30 154.34 261)">ದಶಮೀ</text><text x="169.34" y="281.63" dy=".35em" text-anchor="end" transform="rotate(-42 169.34 281.63)">ಏಕಾದಶೀ</text><text x="188.29" y="298.7" dy=".35em" text-anchor="end" transform="rotate(-54 188.29 298.7)">ದ್ವಾದಶೀ</text><text x="210.38" y="311.45" dy=".35em" text-anchor="end" transform="rotate(-66 210.38 311.45)">ತ್ರಯೋದಶೀ</text><text x="234.63" y="319.33" dy=".35em" text-anchor="end" transform="rotate(-78 234.63 319.33)">ಚತುರ್ದಶೀ</text>
+      </g>
+    </g>
+
+    <g transform="translate(0 40)">
+    <g fill="var(--ink)">
+      <!-- Georgia, English wordmark. Outlined for consistent image rendering. -->
+      <path aria-label="Tithi" transform="translate(480 73) scale(.99)" d="
+      M0.73,22.41
+      L61.13,22.41 61.13,41.21 57.76,41.21
+      C57.47,40.04 56.94,38.65 56.17,37.04 55.41,35.43 54.55,33.9 53.6,32.47 52.63,30.97 51.56,29.66 50.4,28.54 49.24,27.42 48.12,26.77 47.05,26.61 46.03,26.48 44.76,26.38 43.23,26.32 41.7,26.25 40.28,26.22 38.97,26.22
+      L36.13,26.22 36.13,81.64
+      C36.13,82.72 36.36,83.7 36.82,84.6 37.27,85.49 38.07,86.18 39.21,86.67 39.79,86.9 41.02,87.21 42.9,87.6 44.77,87.99 46.22,88.2 47.27,88.23
+      L47.27,91.7 14.55,91.7 14.55,88.23
+      C15.46,88.17 16.85,88.04 18.73,87.84 20.6,87.65 21.89,87.4 22.61,87.11 23.68,86.69 24.47,86.08 24.98,85.28 25.48,84.48 25.73,83.42 25.73,82.08
+      L25.73,26.22 22.9,26.22
+      C21.89,26.22 20.64,26.25 19.14,26.29 17.64,26.34 16.21,26.45 14.84,26.61 13.77,26.74 12.65,27.39 11.5,28.54 10.34,29.7 9.28,31.01 8.3,32.47 7.32,33.94 6.46,35.49 5.71,37.13 4.96,38.78 4.44,40.14 4.15,41.21
+      L0.73,41.21 0.73,22.41z
+      M80.96,42.97
+      L81.64,43.65 81.64,82.91
+      C81.64,84.05 81.86,84.99 82.3,85.74 82.73,86.49 83.42,87.05 84.36,87.4 85.07,87.7 85.76,87.93 86.44,88.11 87.12,88.29 87.88,88.41 88.72,88.48
+      L88.72,91.7 65.48,91.7 65.48,88.48
+      C66.23,88.41 67,88.35 67.8,88.28 68.6,88.22 69.29,88.09 69.87,87.89 70.79,87.6 71.46,87.09 71.9,86.36 72.34,85.62 72.56,84.67 72.56,83.5
+      L72.56,53.8
+      C72.56,52.76 72.32,51.81 71.85,50.95 71.38,50.09 70.72,49.36 69.87,48.78 69.26,48.39 68.36,48.06 67.19,47.78 66.02,47.5 64.94,47.33 63.97,47.27
+      L63.97,44.04 80.96,42.97z
+      M76.27,17.73
+      C78.13,17.73 79.65,18.35 80.84,19.61 82.02,20.86 82.62,22.32 82.62,23.98 82.62,25.83 82.01,27.45 80.79,28.83 79.57,30.22 78.06,30.91 76.27,30.91 74.61,30.91 73.17,30.25 71.95,28.93 70.73,27.61 70.12,26.11 70.12,24.41 70.12,22.62 70.73,21.06 71.95,19.73 73.17,18.39 74.61,17.73 76.27,17.73z
+      M100.68,28.76
+      L109.57,28.76 109.57,43.75 123.39,43.75 123.39,48.44 109.67,48.44 109.67,75.34
+      C109.67,77.36 109.74,79.05 109.89,80.4 110.04,81.75 110.39,82.93 110.94,83.94 111.46,84.88 112.24,85.6 113.28,86.08 114.32,86.57 115.72,86.82 117.48,86.82 118.3,86.82 119.49,86.74 121.07,86.6 122.65,86.45 123.76,86.26 124.42,86.04
+      L124.42,89.6
+      C122.3,90.48 120.3,91.22 118.41,91.82 116.52,92.42 114.21,92.73 111.48,92.73 107.44,92.73 104.6,91.71 102.96,89.67 101.31,87.64 100.49,84.77 100.49,81.06
+      L100.49,48.44 91.8,48.44 91.8,43.75 100.68,43.75 100.68,28.76z
+      M143.8,16.11
+      L144.48,16.85 144.48,50.44 144.68,50.44
+      C145.75,49.37 146.73,48.41 147.61,47.58 148.49,46.75 149.65,45.88 151.08,44.97 152.32,44.19 153.78,43.54 155.46,43.02 157.14,42.5 159.02,42.24 161.11,42.24 165.41,42.24 168.72,43.6 171.04,46.31 173.35,49.03 174.51,52.95 174.51,58.06
+      L174.51,83.11
+      C174.51,84.25 174.72,85.17 175.13,85.87 175.54,86.56 176.22,87.11 177.17,87.5 177.92,87.79 178.6,88.01 179.21,88.16 179.81,88.31 180.61,88.41 181.59,88.48
+      L181.59,91.7 157.91,91.7 157.91,88.48
+      C158.66,88.41 159.49,88.35 160.4,88.28 161.31,88.22 162.06,88.09 162.65,87.89 163.56,87.6 164.23,87.09 164.67,86.35 165.11,85.62 165.33,84.67 165.33,83.5
+      L165.33,58.74
+      C165.33,55.32 164.52,52.69 162.91,50.83 161.29,48.98 159.33,48.05 157.01,48.05 155.31,48.05 153.74,48.32 152.29,48.85 150.84,49.39 149.54,50.05 148.4,50.83 147.29,51.64 146.44,52.46 145.85,53.27 145.27,54.09 144.81,54.77 144.48,55.32
+      L144.48,83.01
+      C144.48,84.12 144.7,85.03 145.14,85.74 145.58,86.46 146.26,87.01 147.17,87.4 147.88,87.73 148.62,87.97 149.39,88.14 150.15,88.3 150.99,88.41 151.9,88.48
+      L151.9,91.7 128.32,91.7 128.32,88.48
+      C129.06,88.41 129.84,88.34 130.65,88.26 131.46,88.18 132.14,88.05 132.68,87.89 133.59,87.6 134.27,87.08 134.72,86.35 135.17,85.62 135.4,84.67 135.4,83.49
+      L135.4,27.4
+      C135.4,26.29 135.15,25.18 134.64,24.08 134.14,22.97 133.48,22.14 132.67,21.58 132.08,21.16 131.05,20.86 129.57,20.68 128.08,20.5 126.89,20.38 125.98,20.31
+      L125.98,17.19 143.8,16.11z
+      M202.98,42.97
+      L203.66,43.65 203.66,82.91
+      C203.66,84.05 203.88,84.99 204.32,85.74 204.75,86.49 205.44,87.05 206.38,87.4 207.09,87.7 207.78,87.93 208.46,88.11 209.14,88.29 209.9,88.41 210.74,88.48
+      L210.74,91.7 187.5,91.7 187.5,88.48
+      C188.25,88.41 189.02,88.35 189.82,88.28 190.62,88.22 191.31,88.09 191.89,87.89 192.81,87.6 193.48,87.09 193.92,86.36 194.36,85.62 194.58,84.67 194.58,83.5
+      L194.58,53.8
+      C194.58,52.76 194.34,51.81 193.87,50.95 193.4,50.09 192.74,49.36 191.89,48.78 191.28,48.39 190.38,48.06 189.21,47.78 188.04,47.5 186.96,47.33 185.99,47.27
+      L185.99,44.04 202.98,42.97z
+      M198.29,17.73
+      C200.15,17.73 201.67,18.35 202.86,19.61 204.04,20.86 204.64,22.32 204.64,23.98 204.64,25.83 204.03,27.45 202.81,28.83 201.59,30.22 200.08,30.91 198.29,30.91 196.63,30.91 195.19,30.25 193.97,28.93 192.75,27.61 192.14,26.11 192.14,24.41 192.14,22.62 192.75,21.06 193.97,19.73 195.19,18.39 196.63,17.73 198.29,17.73z"/>
+      <!-- Noto Sans Kannada Medium, Kannada wordmark. -->
+      <path aria-label="ತಿಥಿ" transform="translate(737 84) scale(.85)" d="
+      M37,48.3
+      C34.47,48.3 32.67,48.63 31.6,49.3 30.53,49.97 30,50.87 30,52 30,53.13 30.5,54 31.5,54.6 32.5,55.2 33.93,55.5 35.8,55.5 37.87,55.5 39.62,55.07 41.05,54.2
+      L44.2,49.89 42.75,49.1
+      C41.12,48.57,39.2,48.3,37,48.3z
+      M24.8,16.7
+      C22.6,16.7 20.97,17.13 19.9,18 18.83,18.87 18.3,20.07 18.3,21.6 18.3,23.13 18.82,24.32 19.85,25.15 20.88,25.98 22.27,26.4 24,26.4 26.33,26.4 28.32,25.72 29.95,24.35 30.77,23.67 31.41,22.76 31.89,21.64
+      L32.6,18.49 24.8,16.7z
+      M25.1,8.6
+      C29.63,8.6 33.75,9.47 37.45,11.2 41.15,12.93 44.32,15.3 46.95,18.3 49.58,21.3 51.62,24.73 53.05,28.6 54.48,32.47 55.2,36.5 55.2,40.7 55.2,42.63 55.07,44.43 54.8,46.1
+      L54.51,47.21 54.65,47.31
+      C55.85,48.45 56.83,49.73 57.6,51.15 59.13,53.98 59.9,57.03 59.9,60.3 59.9,63.83 59.3,66.95 58.1,69.65 56.9,72.35 55.12,74.62 52.75,76.45 50.38,78.28 47.43,79.68 43.9,80.65 40.37,81.62 36.27,82.1 31.6,82.1 26.6,82.1 22.28,81.55 18.65,80.45 15.02,79.35 12.03,77.8 9.7,75.8 7.37,73.8 5.63,71.48 4.5,68.85 3.37,66.22 2.8,63.37 2.8,60.3 2.8,59.5 2.85,58.58 2.95,57.55 3.05,56.52 3.2,55.53 3.4,54.6
+      L13,55.8
+      C12.93,56.4 12.87,56.97 12.8,57.5 12.73,58.03 12.7,58.6 12.7,59.2 12.7,60.87 12.97,62.5 13.5,64.1 14.03,65.7 14.98,67.15 16.35,68.45 17.72,69.75 19.62,70.8 22.05,71.6 24.48,72.4 27.63,72.8 31.5,72.8 35.43,72.8 38.67,72.42 41.2,71.65 43.73,70.88 45.7,69.87 47.1,68.6 48.5,67.33 49.48,65.97 50.05,64.5 50.62,63.03 50.9,61.57 50.9,60.1
+      L50.3,56.07 49.1,57.81
+      C47.97,59.02 46.67,60.03 45.2,60.85 42.27,62.48 38.87,63.3 35,63.3 30.4,63.3 26.88,62.3 24.45,60.3 22.02,58.3 20.8,55.43 20.8,51.7 20.8,49.7 21.3,47.85 22.3,46.15 23.3,44.45 24.92,43.08 27.15,42.05 29.38,41.02 32.27,40.5 35.8,40.5 38.53,40.5 41,40.83 43.2,41.5
+      L45.33,42.37 45.4,41.2
+      C45.4,37.73 44.87,34.52 43.8,31.55 42.73,28.58 41.27,25.98 39.4,23.75
+      L39.28,23.65 37.85,27.55
+      C36.22,29.92 34.22,31.65 31.85,32.75 29.48,33.85 26.83,34.4 23.9,34.4 20.97,34.4 18.38,33.92 16.15,32.95 13.92,31.98 12.17,30.53 10.9,28.6 9.63,26.67 9,24.33 9,21.6 9,17.8 10.45,14.68 13.35,12.25 16.25,9.82 20.17,8.6 25.1,8.6z
+      M97.8,79.6
+      L106.9,79.6 107.9,95.3 96.8,95.3 97.8,79.6z
+      M102.3,44.1
+      C104.17,44.1 105.7,44.72 106.9,45.95 108.1,47.18 108.7,48.7 108.7,50.5 108.7,52.3 108.12,53.8 106.95,55 105.78,56.2 104.23,56.8 102.3,56.8 100.43,56.8 98.9,56.2 97.7,55 96.5,53.8 95.9,52.3 95.9,50.5 95.9,48.7 96.52,47.18 97.75,45.95 98.98,44.72 100.5,44.1 102.3,44.1z
+      M101.6,34.9
+      C97.67,34.9 94.2,35.5 91.2,36.7 88.2,37.9 85.67,39.6 83.6,41.8 81.53,44 79.98,46.57 78.95,49.5 77.92,52.43 77.4,55.6 77.4,59 77.4,63.93 78.23,67.47 79.9,69.6 81.57,71.73 83.9,72.8 86.9,72.8 90.03,72.8 92.48,71.77 94.25,69.7 96.02,67.63 97.17,65.07 97.7,62
+      L107,62
+      C107.6,65.73 108.92,68.47 110.95,70.2 112.98,71.93 115.23,72.8 117.7,72.8 120.7,72.8 123.05,71.75 124.75,69.65 126.45,67.55 127.3,64.07 127.3,59.2 127.3,55.93 126.8,52.85 125.8,49.95 124.8,47.05 123.3,44.47 121.3,42.2 119.3,39.93 116.82,38.15 113.85,36.85 110.88,35.55 107.4,34.9 103.4,34.9
+      L101.6,34.9z
+      M93.5,15.2
+      C88.63,15.2 85.2,15.93 83.2,17.4 81.2,18.87 80.2,20.77 80.2,23.1 80.2,24.57 80.52,25.97 81.15,27.3
+      L83.64,30.81 87,28.5
+      C91.33,26.63 96.37,25.7 102.1,25.7 106.77,25.7 110.73,26.37 114,27.7 117.27,29.03 119.98,30.7 122.15,32.7 124.32,34.7 126.13,36.77 127.6,38.9
+      L128,38.7
+      C126.67,35.63 124.97,32.7 122.9,29.9 120.83,27.1 118.37,24.58 115.5,22.35 112.63,20.12 109.38,18.37 105.75,17.1 102.12,15.83 98.03,15.2 93.5,15.2z
+      M92.8,6
+      C96.87,6 100.62,6.4 104.05,7.2 107.48,8 110.6,9.1 113.4,10.5 116.2,11.9 118.67,13.5 120.8,15.3 124.93,18.57 128.22,22.33 130.65,26.6 133.08,30.87 134.82,35.52 135.85,40.55 136.88,45.58 137.4,50.97 137.4,56.7 137.4,62.83 136.65,67.75 135.15,71.45 133.65,75.15 131.53,77.85 128.8,79.55 126.07,81.25 122.83,82.1 119.1,82.1 116.17,82.1 113.58,81.7 111.35,80.9 109.12,80.1 107.13,78.85 105.4,77.15
+      L102.23,73.02 98.9,77.6
+      C96.9,79.33 94.77,80.52 92.5,81.15 90.23,81.78 87.83,82.1 85.3,82.1 81.7,82.1 78.55,81.25 75.85,79.55 73.15,77.85 71.05,75.22 69.55,71.65 68.05,68.08 67.3,63.63 67.3,58.3 67.3,54.3 68.03,50.37 69.5,46.5 70.97,42.63 73.17,39.13 76.1,36
+      L76.25,35.9 73.6,32.45
+      C72.6,30.82 71.83,29.12 71.3,27.35 70.77,25.58 70.5,23.87 70.5,22.2 70.5,18.2 71.53,15.03 73.6,12.7 75.67,10.37 78.38,8.67 81.75,7.6 85.12,6.53 88.8,6 92.8,6z"/>
+    </g>
+    <path d="M710 103v60" fill="none" stroke="var(--rule)" opacity=".65"/>
+    <path d="M480 186h550" fill="none" stroke="var(--rule)" opacity=".55"/>
+    <path d="M480 186h92" fill="none" stroke="var(--wine)" stroke-width="2"/>
+    <text x="480" y="232" fill="var(--ink)" font-size="29"
+          font-family="Georgia, 'Times New Roman', serif">Our family's Chaitradi Panchanga</text>
+    </g>
+  </g>
+</svg>

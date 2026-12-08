@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.1",
+  "id": "synthetic-transition-001",
+  "edition_id": "synthetic-test-only",
+  "calculation_system": "ONTIKOPPAL_TRADITIONAL",
+  "stream_id": "synthetic-stream",
+  "dimension": "TITHI",
+  "from_id": "TITHI:SHUKLA:11",
+  "to_id": "TITHI:SHUKLA:12",
+  "instant_utc": "2026-12-10T13:00:00Z",
+  "source_civil_date": "2026-12-10",
+  "source_timezone": "Asia/Kolkata",
+  "source_observation_ids": [
+    "synthetic-observation-001"
+  ],
+  "notation_rule_id": "synthetic-clock-rule",
+  "notation_rule_version": "0.1",
+  "precision": "minute",
+  "verification_status": "synthetic",
+  "revision": 1
+}

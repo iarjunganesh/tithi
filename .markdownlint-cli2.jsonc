@@ -1,0 +1,21 @@
+{
+  // Single markdownlint configuration for the CLI, CI and editors.
+  "config": {
+    "default": true,
+    // Prose is not hard-wrapped; tables and URLs are long.
+    "MD013": false,
+    "MD041": false,
+    "MD033": false,
+    // Repeated sub-headings such as "Added" under each changelog entry.
+    "MD024": { "siblings_only": true },
+    // Tables use the compact |---| separator style throughout.
+    "MD060": false
+  },
+  "ignores": [
+    ".local/**",
+    ".tmp/**",
+    "private/**",
+    ".venv/**",
+    "**/node_modules/**"
+  ]
+}

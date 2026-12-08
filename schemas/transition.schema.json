@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Canonical transition — draft 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "edition_id",
+    "calculation_system",
+    "stream_id",
+    "dimension",
+    "from_id",
+    "to_id",
+    "instant_utc",
+    "source_civil_date",
+    "source_timezone",
+    "source_observation_ids",
+    "notation_rule_id",
+    "notation_rule_version",
+    "precision",
+    "verification_status",
+    "revision"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "edition_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "calculation_system": {
+      "enum": [
+        "ONTIKOPPAL_TRADITIONAL",
+        "ONTIKOPPAL_DRIGGANITA"
+      ]
+    },
+    "stream_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dimension": {
+      "enum": [
+        "TITHI",
+        "NAKSHATRA",
+        "YOGA",
+        "KARANA"
+      ]
+    },
+    "from_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "to_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "instant_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "source_civil_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "source_timezone": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_observation_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "notation_rule_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "notation_rule_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "precision": {
+      "enum": [
+        "minute",
+        "second"
+      ]
+    },
+    "verification_status": {
+      "enum": [
+        "verified",
+        "synthetic"
+      ]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

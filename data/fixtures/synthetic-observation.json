@@ -1,0 +1,36 @@
+{
+  "schema_version": "0.1",
+  "id": "synthetic-observation-001",
+  "edition_id": "synthetic-test-only",
+  "calculation_system": "ONTIKOPPAL_TRADITIONAL",
+  "method_qualifier_raw": null,
+  "dimension": "TITHI",
+  "row_date_raw": "SYNTHETIC DATE",
+  "row_context_raw": "SYNTHETIC NOT SOURCE DATA",
+  "label_raw": "ಏಕಾದಶಿ",
+  "traditional_value_raw": null,
+  "clock_raw": "18:30",
+  "qualifier_raw": "SYNTHETIC",
+  "continuation_raw": null,
+  "raw_text": "SYNTHETIC TEST ONLY",
+  "read_status": "readable",
+  "uncertainty_reason": null,
+  "provenance": {
+    "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "pdf_page": 1,
+    "printed_page": null,
+    "image_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "crop_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "bbox_px": [
+      0,
+      0,
+      100,
+      100
+    ],
+    "rotation_degrees": 0,
+    "pass_id": "synthetic-pass",
+    "model_id": "synthetic-not-a-model",
+    "prompt_version": "0.1",
+    "preprocessing_version": "0.1"
+  }
+}

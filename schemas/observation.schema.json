@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Raw source observation — draft 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "edition_id",
+    "calculation_system",
+    "method_qualifier_raw",
+    "dimension",
+    "row_date_raw",
+    "row_context_raw",
+    "label_raw",
+    "traditional_value_raw",
+    "clock_raw",
+    "qualifier_raw",
+    "continuation_raw",
+    "raw_text",
+    "read_status",
+    "uncertainty_reason",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "edition_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "calculation_system": {
+      "enum": [
+        "ONTIKOPPAL_TRADITIONAL",
+        "ONTIKOPPAL_DRIGGANITA"
+      ]
+    },
+    "method_qualifier_raw": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dimension": {
+      "enum": [
+        "TITHI",
+        "NAKSHATRA",
+        "YOGA",
+        "KARANA",
+        "OBSERVANCE",
+        "CONTEXT"
+      ]
+    },
+    "row_date_raw": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "row_context_raw": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "label_raw": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "traditional_value_raw": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "clock_raw": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "qualifier_raw": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "continuation_raw": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "raw_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "read_status": {
+      "enum": [
+        "readable",
+        "ambiguous",
+        "unreadable",
+        "absent"
+      ]
+    },
+    "uncertainty_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_sha256",
+        "pdf_page",
+        "printed_page",
+        "image_sha256",
+        "crop_sha256",
+        "bbox_px",
+        "rotation_degrees",
+        "pass_id",
+        "model_id",
+        "prompt_version",
+        "preprocessing_version"
+      ],
+      "properties": {
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "pdf_page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "printed_page": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "image_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "crop_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "bbox_px": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "rotation_degrees": {
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ]
+        },
+        "pass_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prompt_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preprocessing_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "read_status": {
+            "enum": [
+              "ambiguous",
+              "unreadable",
+              "absent"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "uncertainty_reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

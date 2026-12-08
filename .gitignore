@@ -1,0 +1,42 @@
+# Secrets and private content: never force-add these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pdf
+*.PDF
+*.ics
+/.local/
+/.tmp/
+# Legacy private folder, deleted 2026-11-29 (HANDOFF O-07); still ignored as a guard
+/private/
+/data/raw/
+/data/extracted/
+/data/review/
+/data/releases/
+/data/private/
+/data/crops/
+/artifacts/
+/logs/
+/.cache/
+# Agent-specific local settings/history (shared state lives in HANDOFF.md)
+/.claude/
+/.codex/
+/.copilot/
+# Python / JS
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+.next/
+.vercel/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+.DS_Store
