@@ -28,7 +28,7 @@ The first release (v1) shows each paksha with its ಪಕ್ಷ ವಿಶೇಷ d
 
 ## Current status
 
-Phase 0 has offline PDF verification, synthetic tests, two private candidate transcriptions of all 385 daily rows and a private paksha list. Owner review is pending. The verified dataset, web app, calendar export and deployment are planned. Follow the [current review and next steps](HANDOFF.md#next-step) in the handoff.
+Phase 0 has offline PDF verification, synthetic tests, two private candidate transcriptions of all 385 daily rows and a private paksha list. Owner review is pending. The Phase 3 data core (TypeScript, synthetic data only) is in progress. The verified dataset, web app, calendar export and deployment are planned. Follow the [current review and next steps](HANDOFF.md#next-step) in the handoff.
 
 The planned address is `tithi.arjunganesh.dev`, with `thithi.arjunganesh.dev` redirecting to it.
 
@@ -41,6 +41,7 @@ python scripts/ci/check_docs.py
 python -m pytest tests -q -p no:cacheprovider --basetemp .tmp/pytest
 python scripts/dev/phase0_inventory.py     # needs the private PDF in .local/source/
 python scripts/dev/phase0_crops.py         # writes .local/crops/index.html for the owner (rebuild before a print review)
+pnpm -C web install && pnpm -C web test    # TypeScript data core (pnpm fetches the pinned Node 26 LTS)
 ```
 
 ## Documentation

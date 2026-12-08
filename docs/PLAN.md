@@ -24,13 +24,13 @@ For v1, Phase 3 needs only the source-date and paksha lookups with coverage stat
 |---|---|---|---|
 | P0-01 | Source inventory and hash | DONE (2026-11-28) | Hash matched |
 | P0-02 | Notation ledger | BLOCKED (owner) | R-01…R-07 approved 2026-11-30. Open: SOURCE B.2 questions, N-13 (family elder) |
-| P0-03 | Rights, provider, budget | BLOCKED (owner) | Approval, or the offline-only path (ADR-003/010 proposed) |
+| P0-03 | Rights, provider, budget | BLOCKED (owner) | Approval, or the offline-only path (ADR-003/004 proposed) |
 | P0-04 | Reviewed sample | IN_PROGRESS (owner) | Two passes of all 385 Tithi rows; 70 differences to settle (O-14). Paksha list in review (`.local/pakshas/`). Owner decides whether the offline work replaces the cloud pilot |
 | P1-01 | Python intake, crops, cache | TODO | |
 | P1-02 | Independent passes | TODO | |
 | P2-01 | Review workflow and parsers | TODO | |
 | P2-02 | Release manifest and gates | TODO | |
-| P3-01 | TypeScript data core | TODO | Needs Node 24 LTS and pnpm (O-08) |
+| P3-01 | TypeScript data core | IN_PROGRESS | v1 on synthetic data in `web/`: release loader, date and paksha lookups, reader clock (ADR-005 proposed) |
 | P4-01 | Local web app and family auth | TODO | |
 | P5-01 | Calendar export and device tests | TODO | v2 |
 | P6-01 | Private deployment | TODO | |

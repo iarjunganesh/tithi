@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "release_manifest.schema.json",
+  "title": "v1 release manifest — draft 0.1 (ADR-005, proposed)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "release_id", "edition_id", "status", "source_timezone", "coverage", "rule_versions", "approved_on"],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "release_id": { "type": "string", "minLength": 1 },
+    "edition_id": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["synthetic", "released"] },
+    "source_timezone": { "const": "Asia/Kolkata" },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tithis", "pakshas"],
+      "properties": {
+        "tithis": { "$ref": "#/$defs/coverage" },
+        "pakshas": { "$ref": "#/$defs/coverage" }
+      }
+    },
+    "rule_versions": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "approved_on": { "oneOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }] }
+  },
+  "$defs": {
+    "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["first", "last", "gaps"],
+      "properties": {
+        "first": { "$ref": "#/$defs/date" },
+        "last": { "$ref": "#/$defs/date" },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["first", "last", "reason"],
+            "properties": {
+              "first": { "$ref": "#/$defs/date" },
+              "last": { "$ref": "#/$defs/date" },
+              "reason": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

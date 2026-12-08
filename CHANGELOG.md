@@ -4,6 +4,13 @@ What became true each day and how it was checked. Product tests haven't run yet;
 
 ## Unreleased
 
+### 2026-12-09 — Phase 3 started: v1 data core (synthetic)
+
+- `web/`: TypeScript data core for v1. The release loader validates the three files against their schemas and refuses synthetic data (unless allowed), a released manifest without approval, mixed editions or streams, impossible dates (the approval date too), covered dates without exactly one Tithi record and one paksha, records in declared gaps or outside coverage, overlapping pakshas or sequence numbers out of date order, and items outside their paksha. Lookups by source date and paksha return a reason when data is unavailable; upcoming items also list every unknown stretch passed on the way (before coverage, or a declared gap). Printed IST times convert to the reader's clock through IANA zone names only (fixed offsets such as `+04:00` are refused), labelled Mysuru, only from an approved reading. Codex review findings on PR #1 fixed test-first.
+- Release schemas draft 0.1 (`schemas/release_*.schema.json`, ADR-005 proposed) and a synthetic fixture, validated in TypeScript and by `check_docs.py`.
+- pnpm 12.26.0 installed; Node 26.14.0 LTS pinned per project (the system Node swap is blocked, O-08).
+- Checked: `pnpm -C web test` 66 passed (DST in Stockholm both ways, midnight, +05:45, +14:00, gaps, stream mixing); `pnpm -C web typecheck` exit 0; pytest 70 passed; `check_docs.py` exit 0.
+
 ### 2026-12-09 — public repository; weekday status restored
 
 - The repository is public under MIT, restarted as one commit under the owner's GitHub noreply email; the earlier history was moved to a private archive repo, then deleted on the owner's ask. Checked before publishing: the whole history and every PR head had no secrets, source files, extracted rows, family names or billing details.

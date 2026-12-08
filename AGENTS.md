@@ -4,7 +4,7 @@ Instructions for every assistant (Claude Code, Codex, GitHub Copilot) and person
 
 ## Tithi
 
-Our family's Chaitradi Panchanga: the annual Ontikoppal Mysore Panchanga PDF (traditional section) turned into a verified dataset and a private Kannada/English web app for family in Mysuru, Dubai, Stockholm and elsewhere. v1: each paksha's ಪಕ್ಷ ವಿಶೇಷ items and each date's printed Tithi. v2: exact Tithi end times in each reader's zone, with calendar alerts. Phase 0; no app yet. [SPEC](docs/SPEC.md) · [PLAN](docs/PLAN.md) · [SOURCE](docs/SOURCE.md).
+Our family's Chaitradi Panchanga: the annual Ontikoppal Mysore Panchanga PDF (traditional section) turned into a verified dataset and a private Kannada/English web app for family in Mysuru, Dubai, Stockholm and elsewhere. v1: each paksha's ಪಕ್ಷ ವಿಶೇಷ items and each date's printed Tithi. v2: exact Tithi end times in each reader's zone, with calendar alerts. Phase 0 gate pending; the Phase 3 data core is being built on synthetic data. [SPEC](docs/SPEC.md) · [PLAN](docs/PLAN.md) · [SOURCE](docs/SOURCE.md).
 
 ## Rules that must not be broken
 
@@ -32,9 +32,12 @@ python -m pytest tests -q -p no:cacheprovider --basetemp .tmp/pytest   # synthet
 python scripts/dev/phase0_inventory.py                                 # source PDF hash/structure (offline)
 python scripts/dev/phase0_crops.py                                     # owner review crops -> .local/crops/index.html
 python scripts/dev/phase0_tithi_checks.py                              # checks private Tithi rows -> .local/tithis/
+pnpm -C web install                                                    # web runtime deps; pnpm fetches the pinned Node 26 LTS
+pnpm -C web test                                                       # TypeScript data core tests (synthetic)
+pnpm -C web typecheck
 ```
 
-`uv run tithi …` and `pnpm …` are planned, not implemented.
+`uv run tithi …` is planned, not implemented.
 
 ## Done means
 
@@ -54,9 +57,10 @@ python scripts/dev/phase0_tithi_checks.py                              # checks 
 | --- | --- |
 | `assets/` | `tithi_banner.svg`: the README banner, a Tithi phase wheel (animated; follows light and dark mode) |
 | `docs/` | `SPEC.md` (product), `PLAN.md` (phases, tasks, cost), `SOURCE.md` (source facts and rules), `LEXICON.md` (calendar names) |
-| `schemas/` | Starter JSON Schemas and the data contract (`README.md`) |
-| `data/` | `fixtures/`: synthetic-only examples |
+| `schemas/` | JSON Schemas (starter observation and transition; v1 release draft) and the data contract (`README.md`) |
+| `data/` | `fixtures/`: synthetic-only examples, including `synthetic_release/` (v1) |
 | `ingestion/` | `prompts/`: provider-neutral extraction prompt templates |
+| `web/` | TypeScript runtime (pnpm): `src/core/` v1 data core (Phase 3); the Next.js app comes in Phase 4 |
 | `scripts/` | `ci/`: repository checks. `dev/`: Phase 0 local tools |
 | `tests/` | Synthetic tests (no network, no real source) |
 

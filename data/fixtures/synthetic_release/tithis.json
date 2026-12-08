@@ -1,0 +1,146 @@
+{
+  "schema_version": "0.1",
+  "edition_id": "synthetic-test-only",
+  "stream": "ONTIKOPPAL_TRADITIONAL",
+  "days": [
+    {
+      "source_date": "2099-03-01",
+      "weekday_raw": "SYNTHETIC",
+      "paksha_id": "P01",
+      "tithis": [
+        {
+          "tithi_id": "TITHI:SHUKLA:1",
+          "raw": "SYNTHETIC SHUKLA 1"
+        }
+      ],
+      "pages": {
+        "pdf": 1,
+        "printed": null
+      }
+    },
+    {
+      "source_date": "2099-03-02",
+      "weekday_raw": "SYNTHETIC",
+      "paksha_id": "P01",
+      "tithis": [
+        {
+          "tithi_id": "TITHI:SHUKLA:2",
+          "raw": "SYNTHETIC SHUKLA 2"
+        }
+      ],
+      "pages": {
+        "pdf": 1,
+        "printed": null
+      }
+    },
+    {
+      "source_date": "2099-03-03",
+      "weekday_raw": "SYNTHETIC",
+      "paksha_id": "P01",
+      "tithis": [
+        {
+          "tithi_id": "TITHI:SHUKLA:3",
+          "raw": "SYNTHETIC SHUKLA 3"
+        }
+      ],
+      "pages": {
+        "pdf": 1,
+        "printed": null
+      }
+    },
+    {
+      "source_date": "2099-03-04",
+      "weekday_raw": "SYNTHETIC",
+      "paksha_id": "P01",
+      "tithis": [
+        {
+          "tithi_id": "TITHI:SHUKLA:4",
+          "raw": "SYNTHETIC SHUKLA 4"
+        },
+        {
+          "tithi_id": "TITHI:SHUKLA:5",
+          "raw": "SYNTHETIC SHUKLA 5"
+        }
+      ],
+      "pages": {
+        "pdf": 1,
+        "printed": null
+      }
+    },
+    {
+      "source_date": "2099-03-05",
+      "weekday_raw": "SYNTHETIC",
+      "paksha_id": "P01",
+      "tithis": [
+        {
+          "tithi_id": "TITHI:SHUKLA:6",
+          "raw": "SYNTHETIC SHUKLA 6"
+        }
+      ],
+      "pages": {
+        "pdf": 1,
+        "printed": null
+      }
+    },
+    {
+      "source_date": "2099-03-06",
+      "weekday_raw": "SYNTHETIC",
+      "paksha_id": "P02",
+      "tithis": [
+        {
+          "tithi_id": "TITHI:KRISHNA:1",
+          "raw": "SYNTHETIC KRISHNA 1"
+        }
+      ],
+      "pages": {
+        "pdf": 1,
+        "printed": null
+      }
+    },
+    {
+      "source_date": "2099-03-07",
+      "weekday_raw": "SYNTHETIC",
+      "paksha_id": "P02",
+      "tithis": [
+        {
+          "tithi_id": "TITHI:KRISHNA:2",
+          "raw": "SYNTHETIC KRISHNA 2"
+        }
+      ],
+      "pages": {
+        "pdf": 1,
+        "printed": null
+      }
+    },
+    {
+      "source_date": "2099-03-09",
+      "weekday_raw": "SYNTHETIC",
+      "paksha_id": "P02",
+      "tithis": [
+        {
+          "tithi_id": "TITHI:KRISHNA:4",
+          "raw": "SYNTHETIC KRISHNA 4"
+        }
+      ],
+      "pages": {
+        "pdf": 1,
+        "printed": null
+      }
+    },
+    {
+      "source_date": "2099-03-10",
+      "weekday_raw": "SYNTHETIC",
+      "paksha_id": "P02",
+      "tithis": [
+        {
+          "tithi_id": "TITHI:KRISHNA:5",
+          "raw": "SYNTHETIC KRISHNA 5"
+        }
+      ],
+      "pages": {
+        "pdf": 1,
+        "printed": null
+      }
+    }
+  ]
+}
